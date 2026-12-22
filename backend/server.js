@@ -7,13 +7,23 @@ const saltRounds = 10;
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.get('/', (req, res) => {
+    res.send('CRM Backend is running successfully!');
+});
 
 const db = mysql.createConnection({
-    host: "127.0.0.1",
-    user: "root",
-    password: "System@25", 
-    database: "crm_db"
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: Number(process.env.DB_PORT || 3306)
 });
+// const db = mysql.createConnection({
+//     host: "127.0.0.1",
+//     user: "root",
+//     password: "System@25", 
+//     database: "crm_db"
+// });
 
 db.connect((err) => {
     if (err) console.log("Error connecting to MySQL:", err);
@@ -169,6 +179,8 @@ app.get('/activity-logs', (req, res) => {
     });
 });
 
-app.listen(8081, () => {
-    console.log("Listening on port 8081...");
+const PORT = process.env.PORT || 8081;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Listening on port ${PORT}`);
 });
