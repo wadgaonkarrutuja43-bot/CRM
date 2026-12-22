@@ -90,10 +90,11 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 );
 ```
 
-## API reference
+## API Reference
 
-Base URL: `http://localhost:8081`.
+**Live Backend URL:** `https://crm-coji.onrender.com`
 
+**Local Development URL:** `http://localhost:8081`
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | `/signup` | Register user; name, email, password, phone, role |
