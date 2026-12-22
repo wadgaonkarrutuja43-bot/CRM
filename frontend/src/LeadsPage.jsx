@@ -52,7 +52,7 @@ const LeadsPage = ({ onBack, initialSearch = '', addNotification, user }) => {
 
   const fetchLeads = () => {
     setLoading(true);
-    fetch('http://127.0.0.1:8081/leads')
+    fetch(`${process.env.REACT_APP_API_URL}/leads`)
       .then(res => {
         if (!res.ok) throw new Error("Failed to connect");
         return res.json();
@@ -97,7 +97,7 @@ const LeadsPage = ({ onBack, initialSearch = '', addNotification, user }) => {
   // Save (Add/Edit)
   const handleSave = async (e) => {
       e.preventDefault();
-      const url = isEditing ? `http://127.0.0.1:8081/leads/${currentLeadId}` : 'http://127.0.0.1:8081/leads';
+      const url = isEditing? `${process.env.REACT_APP_API_URL}/leads/${currentLeadId}`: `${process.env.REACT_APP_API_URL}/leads`;
       const method = isEditing ? 'PUT' : 'POST';
 
       try {
@@ -130,18 +130,22 @@ const LeadsPage = ({ onBack, initialSearch = '', addNotification, user }) => {
       setShowDeleteConfirm(false);
 
       try {
-        if (deleteTarget === 'bulk') {
-            // Bulk Delete
-            await Promise.all(selectedLeads.map(id => 
-                fetch(`http://127.0.0.1:8081/leads/${id}`, { method: 'DELETE' })
-            ));
-            setSelectedLeads([]);
-            showToast(`Deleted ${selectedLeads.length} leads.`, "error");
-        } else {
-            // Single Delete
-            await fetch(`http://127.0.0.1:8081/leads/${deleteTarget}`, { method: 'DELETE' });
-            showToast("Lead deleted.", "error");
-        }
+    if (deleteTarget === 'bulk') {
+        // Bulk Delete
+        await Promise.all(selectedLeads.map(id =>
+            fetch(`${process.env.REACT_APP_API_URL}/leads/${id}`, {
+                method: 'DELETE'
+            })
+        ));
+        setSelectedLeads([]);
+        showToast(`Deleted ${selectedLeads.length} leads.`, "error");
+    } else {
+        // Single Delete
+        await fetch(`${process.env.REACT_APP_API_URL}/leads/${deleteTarget}`, {
+            method: 'DELETE'
+        });
+        showToast("Lead deleted.", "error");
+    }
         fetchLeads();
         if (addNotification) addNotification("🗑️ Lead(s) deleted");
       } catch (err) {

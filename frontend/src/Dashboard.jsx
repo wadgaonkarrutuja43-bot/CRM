@@ -34,11 +34,11 @@ const Dashboard = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const statsRes = await fetch('http://127.0.0.1:8081/dashboard-stats');
+        const statsRes = await fetch(`${process.env.REACT_APP_API_URL}/dashboard-stats`);
         const statsData = await statsRes.json();
         setStats(statsData);
 
-        const logsRes = await fetch('http://127.0.0.1:8081/activity-logs');
+        const logsRes = await fetch(`${process.env.REACT_APP_API_URL}/activity-logs`);
         const logsData = await logsRes.json();
         setLogs(logsData);
         
